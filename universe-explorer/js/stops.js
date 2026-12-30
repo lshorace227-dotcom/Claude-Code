@@ -1,0 +1,62 @@
+// What each stop says. dist is in km from Earth.
+const LY = 9.4607e12;
+export const STOPS = [
+  { id: 'earth', name: 'Earth', dist: 25000, stage: 'earth', from: 'above the surface',
+    text: 'Home. The day side, the night side and the city lights are turned the way they are at this moment.',
+    facts: [['Diameter', '12,742 km'], ['Age', '4.54 billion years'], ['Speed around the Sun', '107,000 km/h']],
+    made: 'NASA Blue Marble and night-light imagery on a globe turned to the current time. The air is computed by tracing sunlight through its layers, and is drawn 1.7 times thicker than life. The clouds are one real day, not today’s weather.' },
+  { id: 'moon', name: 'The Moon', dist: 384400, stage: 'earth',
+    text: 'The farthest anyone has travelled. Its distance changes by the hour, and this is the figure right now.',
+    facts: [['Diameter', '3,474 km'], ['Light gets here in', '1.3 seconds'], ['Drifting away at', '3.8 cm a year']],
+    made: 'A NASA Lunar Reconnaissance Orbiter mosaic, lit from the Sun’s true direction. The seas and bright rays are real. The smallest craters are generated, so that the ground catches the light.' },
+  { id: 'sun', name: 'The Sun', dist: 1.496e8, stage: 'sun',
+    text: 'Every second it turns four million tonnes of itself into light. What reaches you left 8 minutes and 20 seconds ago.',
+    facts: [['Diameter', '1.39 million km, 109 Earths'], ['Surface', '5,500 °C'], ['Share of the Solar System’s mass', '99.8%']],
+    made: 'Shown in the orange that astronomers give to ultraviolet images, where the surface seethes. To the eye it would be plain white. The motion and the arcs of plasma are simulated.' },
+  { id: 'planets', name: 'The Solar System', dist: 4.5e9, stage: 'system',
+    text: 'Every planet is where it really is today, at its true distance. At this scale even Jupiter is far smaller than a pixel, so dots mark the spots.',
+    facts: [['Sunlight reaches Neptune in', '4.2 hours'], ['Neptune’s year', '165 Earth years']],
+    made: 'Orbits and positions are computed for the date shown. The asteroid belt, Jupiter’s Trojans and the Kuiper belt are random samples with the real spread of orbits.' },
+  { id: 'stars', name: 'The nearest stars', dist: 4.24 * LY, stage: 'stars', alt: ['See Orion from the side', 'Back to the Sun'],
+    text: 'Ten thousand real stars in 3D. From here Orion is a hunter. Leave the Sun behind and he falls apart: his brightest stars lie 250 to 2,000 light-years away.',
+    facts: [['Nearest star', 'Proxima Centauri, 4.24 light-years'], ['Voyager 1 would need', 'about 75,000 years to go that far'], ['Visible without a telescope', 'about 9,000 stars']],
+    made: 'Positions, brightness and colours come from the HYG and Yale star catalogues. Distances are measured where they can be and estimated from the star’s type where not. Brightness is recalculated for wherever you are.' },
+  { id: 'nebula', name: 'The Orion Nebula', dist: 1344 * LY, stage: 'nebula',
+    text: 'A cloud giving birth to stars. One of them, Theta¹ Orionis C, is hot enough to light nearly all of it and has blown a hollow in the gas.',
+    facts: [['Width', 'about 24 light-years'], ['Age of its stars', '1 to 3 million years'], ['Visible without a telescope', 'yes, as the blur in Orion’s sword']],
+    made: 'A simulated volume of gas, not a photograph. Light from the central stars is traced through it: oxygen glows blue-green close in, hydrogen red farther out, and dust blocks what is behind.' },
+  { id: 'black-hole', name: 'Sagittarius A*', dist: 26700 * LY, stage: 'hole',
+    text: 'The black hole at the centre of our galaxy. The arch over the top is the far side of the disc, its light bent up and over the hole.',
+    facts: [['Mass', '4.3 million Suns'], ['Width of the horizon', '25 million km'], ['A star orbits it every', '16 years, at up to 7,600 km/s']],
+    made: 'Each pixel follows one ray of light through the curved space around a black hole that does not spin. One side is brighter because that gas is rushing towards you. The real one is feeding quietly, and its disc is far dimmer than this.' },
+  { id: 'milky-way', name: 'The Milky Way', dist: 1.0e5 * LY, stage: 'milky',
+    text: 'Our own galaxy from the outside, a view nobody has ever had. Every star you can see at night fits inside the marker.',
+    facts: [['Width', 'about 100,000 light-years'], ['Stars', '100 to 400 billion'], ['The Sun circles it once in', '230 million years']],
+    made: 'A 3D model of starlight, dust and glowing gas, built on the bar and spiral arms that surveys have mapped. The arms are placed from those maps. The finer detail is generated.' },
+  { id: 'andromeda', name: 'Andromeda', dist: 2.5e6 * LY, stage: 'andromeda',
+    text: 'The nearest large galaxy, and the farthest thing most people can see with their own eyes. It is falling towards us, with about even odds of a merger in the next 10 billion years.',
+    facts: [['Width', 'about 152,000 light-years'], ['Stars', 'about a trillion'], ['Closing in at', '110 km/s']],
+    made: 'The same kind of 3D model as the Milky Way, shaped to Andromeda’s big bright bulge and its ring of star formation. The two small companions are M32 and M110.' },
+  { id: 'cosmic-web', name: 'The cosmic web', dist: 5e8 * LY, stage: 'web', round: 'about ',
+    text: 'Galaxies are not scattered evenly. Gravity has drawn them into threads around enormous voids. Drag the slider to watch it happen.',
+    facts: [['Each point weighs', 'about 600 billion Suns'], ['Width of this region', '780 million light-years'], ['A big void', '150 million light-years across']],
+    made: 'A gravity simulation run for this page: 884,736 particles, starting from the ripples seen in the oldest light and followed for 13.8 billion years.' },
+  { id: 'oldest-light', name: 'The oldest light', dist: 4.65e10 * LY, stage: 'cmb',
+    text: 'As far as anyone can see, in any direction. This glow set out when the universe was 380,000 years old. We are at the centre only because we can see equally far every way.',
+    facts: [['Temperature', '2.725 °C above absolute zero'], ['Its light has travelled for', '13.8 billion years'], ['Hot and cold spots differ by', '1 part in 100,000']],
+    made: 'A random sky drawn from the pattern that the Planck satellite measured: the mix of spot sizes is real, the individual spots are not. The shell is cut open to show the inside, where galaxies are only suggested.' },
+];
+
+const day = 'The tilt, the lighting and the distance are computed for the date shown.';
+export const PLANETS = [
+  { name: 'Mercury', text: 'The smallest planet and the fastest. A year is 88 days, but one sunrise to the next takes 176.', facts: [['Diameter', '4,879 km'], ['Day and night', '430 °C and −180 °C']], made: `A MESSENGER map with generated small craters. ${day}` },
+  { name: 'Venus', text: 'Hidden under clouds of sulphuric acid. The ground below is hot enough to melt lead.', facts: [['Diameter', '12,104 km'], ['Surface', '465 °C'], ['Air pressure', '92 times Earth’s']], made: `The cloud tops are generated, after spacecraft views. ${day}` },
+  { name: 'Mars', text: 'A cold desert with dry river valleys and the tallest known volcano, Olympus Mons, 22 km high.', facts: [['Diameter', '6,779 km'], ['Day', '24 h 37 min'], ['Average temperature', '−63 °C']], made: `A spacecraft map, toned down from the usual orange towards what a visitor would see. ${day}` },
+  { name: 'Jupiter', text: 'Two and a half times the mass of all the other planets together. Its Great Red Spot is a storm wider than Earth. Speed up time to see the four big moons circle.', facts: [['Diameter', '142,984 km'], ['Day', '9 h 56 min']], made: `A Cassini map whose cloud bands drift. The moons are in their true places and cast their shadows. ${day}` },
+  { name: 'Saturn', text: 'The rings are 280,000 km across and in most places about 10 metres thick, made of countless pieces of ice.', facts: [['Diameter', '120,536 km'], ['Day', '10 h 33 min'], ['Year', '29 Earth years']], made: `A Cassini-based map. The rings and gaps have their measured widths, and the finest ringlets are generated. ${day}` },
+  { name: 'Uranus', text: 'It orbits lying on its side, so each pole gets 42 years of sunlight and then 42 years of night.', facts: [['Diameter', '51,118 km'], ['Tilt', '98°'], ['Year', '84 Earth years']], made: `A nearly featureless map, as the planet is, with its thin dark rings. ${day}` },
+  { name: 'Neptune', text: 'The last planet, with winds above 2,000 km/h. It has gone around the Sun only once since it was found in 1846.', facts: [['Diameter', '49,528 km'], ['Cloud tops', '−200 °C'], ['Year', '165 Earth years']], made: `A Voyager 2 map in its true pale blue. The deep blue of older pictures was exaggerated. ${day}` },
+].map(p => ({ ...p, id: p.name.toLowerCase(), planet: true, stage: p.name, dist: 1e9 }));
+
+// Bytes per file, for an honest progress bar.
+export const SIZES = { 'callisto.jpg': 80499, 'cmb.jpg': 584557, 'earth-clouds.jpg': 1506843, 'earth-day.jpg': 841513, 'earth-lights.jpg': 122638, 'earth-relief.jpg': 98514, 'earth-water.jpg': 167568, 'europa.jpg': 101347, 'ganymede.jpg': 65942, 'io.jpg': 82677, 'jupiter.jpg': 291256, 'mars.jpg': 344770, 'mercury.jpg': 356660, 'milky-way.jpg': 724120, 'moon.jpg': 493993, 'neptune.jpg': 94701, 'saturn.jpg': 147983, 'stars.json': 297506, 'sun.jpg': 262535, 'uranus.jpg': 37186, 'web.txt': 8257536 };
