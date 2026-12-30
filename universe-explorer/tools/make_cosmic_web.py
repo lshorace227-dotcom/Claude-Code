@@ -1,12 +1,12 @@
 """Particle-mesh N-body simulation of the cosmic web (flat LCDM), run once offline.
 
 96^3 particles on a 192^3 mesh in a 240 Mpc periodic box, from z=39 to today. The linear power spectrum comes from CAMB.
-Writes assets/web.bin: int8 displacements from the lattice at a=0.4 and a=1, plus a uint8 local density, per particle.
+Writes assets/web.txt: int8 displacements from the lattice at a=0.4 and a=1, plus a uint8 local density, per particle, in base64.
 Particles are stored in a scrambled order so that any prefix of the file is an even subsample.
 
-  pip install numpy scipy camb && python make_cosmic_web.py ../assets/web.bin
+  pip install numpy scipy camb && python make_cosmic_web.py ../assets/web.txt
 """
-import sys, json
+import base64, sys, json
 import numpy as np, camb
 from scipy import fft
 
@@ -86,5 +86,5 @@ bright = np.clip(np.log10(np.maximum(loc, 0.05) / 0.05) / 4 * 255, 0, 255).astyp
 order = (np.arange(N**3) * 546869) % N**3
 assert len(np.unique(order)) == N**3
 out = np.concatenate([enc(snaps['mid'][1])[order].view(np.uint8), enc(snaps['end'][1])[order].view(np.uint8), bright[order, None]], axis=1)
-out.tofile(sys.argv[1])
+open(sys.argv[1], 'wb').write(base64.b64encode(out.tobytes()))
 print(json.dumps({'n': N, 'box': L, 'scale': scale, 'aMid': snaps['mid'][0], 'aEnd': a, 'stride': 7, 'step': 546869}))

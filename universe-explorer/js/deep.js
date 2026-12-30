@@ -220,7 +220,7 @@ export const scaleAt = gyr => (Math.sinh(gyr * 67.66 / 977.8 * 1.5 * Math.sqrt(1
 
 export class Web extends Stage {
   async load(get) {
-    const { ctx } = this, raw = new Uint8Array(await get.binary('web.bin')), total = raw.length / 7, n = ctx.small ? 300000 : total, N = WEB.n; this.exposure = 1; this.bloom = .07; this.samples = 0; this.pixels = 2e6;
+    const { ctx } = this, raw = await get.bytes('web.txt'), total = raw.length / 7, n = ctx.small ? 300000 : total, N = WEB.n; this.exposure = 1; this.bloom = .07; this.samples = 0; this.pixels = 2e6;
     const q = new Uint8Array(n * 4), s1 = new Int8Array(n * 4), s2 = new Int8Array(n * 4), i8 = new Int8Array(raw.buffer); let j = 0;
     for (let i = 0; i < n; i++) { q[4 * i] = j / (N * N) | 0; q[4 * i + 1] = (j / N | 0) % N; q[4 * i + 2] = j % N; s1[4 * i + 3] = raw[7 * i + 6] - 128; for (let k = 0; k < 3; k++) { s1[4 * i + k] = i8[7 * i + k]; s2[4 * i + k] = i8[7 * i + 3 + k]; } j = (j + WEB.step) % total; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(q, 4)); g.setAttribute('s1', new THREE.BufferAttribute(s1, 4)); g.setAttribute('s2', new THREE.BufferAttribute(s2, 4));

@@ -42,8 +42,8 @@ async function texture(spec) {
   if (linear) t.format = THREE.RedFormat; else t.colorSpace = THREE.SRGBColorSpace;
   t.needsUpdate = true; return t;
 }
-const get = { textures: (...n) => Promise.all(n.map(texture)), binary: async n => (await fetchFile(n)).arrayBuffer() };
-const NEEDS = { earth: ['earth-day.jpg', 'earth-lights.jpg', 'earth-clouds.jpg', 'earth-relief.jpg', 'earth-water.jpg', 'moon.jpg'], sun: ['sun.jpg'], web: ['web.bin'], cmb: ['cmb.jpg'], Jupiter: ['jupiter.jpg', 'io.jpg', 'europa.jpg', 'ganymede.jpg', 'callisto.jpg'], Venus: ['earth-relief.jpg'] };
+const get = { textures: (...n) => Promise.all(n.map(texture)), bytes: async n => { const s = atob(await (await fetchFile(n)).text()), b = new Uint8Array(s.length); for (let i = 0; i < b.length; i++) b[i] = s.charCodeAt(i); return b; } };
+const NEEDS = { earth: ['earth-day.jpg', 'earth-lights.jpg', 'earth-clouds.jpg', 'earth-relief.jpg', 'earth-water.jpg', 'moon.jpg'], sun: ['sun.jpg'], web: ['web.txt'], cmb: ['cmb.jpg'], Jupiter: ['jupiter.jpg', 'io.jpg', 'europa.jpg', 'ganymede.jpg', 'callisto.jpg'], Venus: ['earth-relief.jpg'] };
 const needs = key => NEEDS[key] || (/^[A-Z]/.test(key) ? [key.toLowerCase() + '.jpg'] : []);
 
 async function common() {

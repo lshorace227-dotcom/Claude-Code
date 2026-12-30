@@ -59,4 +59,4 @@ export const PLANETS = [
 ].map(p => ({ ...p, id: p.name.toLowerCase(), planet: true, stage: p.name, dist: 1e9 }));
 
 // Bytes per file, for an honest progress bar.
-export const SIZES = { 'callisto.jpg': 80499, 'cmb.jpg': 584557, 'earth-clouds.jpg': 1506843, 'earth-day.jpg': 841513, 'earth-lights.jpg': 122638, 'earth-relief.jpg': 98514, 'earth-water.jpg': 167568, 'europa.jpg': 101347, 'ganymede.jpg': 65942, 'io.jpg': 82677, 'jupiter.jpg': 291256, 'mars.jpg': 344770, 'mercury.jpg': 356660, 'milky-way.jpg': 724120, 'moon.jpg': 493993, 'neptune.jpg': 94701, 'saturn.jpg': 147983, 'stars.json': 297506, 'sun.jpg': 262535, 'uranus.jpg': 37186, 'web.bin': 6193152 };
+export const SIZES = { 'callisto.jpg': 80499, 'cmb.jpg': 584557, 'earth-clouds.jpg': 1506843, 'earth-day.jpg': 841513, 'earth-lights.jpg': 122638, 'earth-relief.jpg': 98514, 'earth-water.jpg': 167568, 'europa.jpg': 101347, 'ganymede.jpg': 65942, 'io.jpg': 82677, 'jupiter.jpg': 291256, 'mars.jpg': 344770, 'mercury.jpg': 356660, 'milky-way.jpg': 724120, 'moon.jpg': 493993, 'neptune.jpg': 94701, 'saturn.jpg': 147983, 'stars.json': 297506, 'sun.jpg': 262535, 'uranus.jpg': 37186, 'web.txt': 8257536 };
